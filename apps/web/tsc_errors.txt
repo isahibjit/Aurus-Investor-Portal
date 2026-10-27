@@ -1,0 +1,12 @@
+﻿src/pages/investor/InvestorOnboardingPage.tsx(82,10): error TS2451: Cannot redeclare block-scoped variable 'isSyncingAfterSigning'.
+src/pages/investor/InvestorOnboardingPage.tsx(82,33): error TS2451: Cannot redeclare block-scoped variable 'setIsSyncingAfterSigning'.
+src/pages/investor/InvestorOnboardingPage.tsx(83,10): error TS2451: Cannot redeclare block-scoped variable 'isSyncingAfterSigning'.
+src/pages/investor/InvestorOnboardingPage.tsx(83,33): error TS2451: Cannot redeclare block-scoped variable 'setIsSyncingAfterSigning'.
+src/pages/investor/InvestorOnboardingPage.tsx(661,19): error TS2304: Cannot find name 'activeStep'.
+src/pages/investor/InvestorOnboardingPage.tsx(661,88): error TS2304: Cannot find name 'activeStep'.
+src/pages/investor/InvestorOnboardingPage.tsx(664,19): error TS2304: Cannot find name 'activeStep'.
+src/pages/investor/InvestorOnboardingPage.tsx(664,72): error TS2304: Cannot find name 'hasNewKycDocs'.
+src/pages/investor/InvestorOnboardingPage.tsx(666,23): error TS2304: Cannot find name 'activeStep'.
+src/pages/investor/InvestorOnboardingPage.tsx(668,23): error TS2304: Cannot find name 'activeStep'.
+src/pages/investor/InvestorOnboardingPage.tsx(670,23): error TS2304: Cannot find name 'activeStep'.
+src/pages/investor/InvestorOnboardingPage.tsx(925,90): error TS2304: Cannot find name 'ctaDisabled'.

@@ -1,0 +1,485 @@
+﻿INVESTOR:
+{
+  "id": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+  "userId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+  "fullName": "John Investor",
+  "phone": "+44 7700 900000",
+  "address": "1 High Street, London",
+  "metadata": {
+    "city": "London",
+    "notes": "Prefers secure messages after 5pm.",
+    "country": "United Kingdom",
+    "postcode": "E1 6AN",
+    "security": {
+      "devices": [
+        {
+          "id": "d1",
+          "ip": "82.12.44.10",
+          "label": "Chrome on MacBook",
+          "lastSeen": "Today 09:21"
+        },
+        {
+          "id": "d2",
+          "ip": "82.12.44.10",
+          "label": "iPhone 15",
+          "lastSeen": "Yesterday 19:02"
+        }
+      ],
+      "lastPasswordChange": "2024-12-15T00:00:00.000Z"
+    },
+    "timezone": "Europe/London",
+    "addressLine1": "1 High Street",
+    "addressLine2": "Shoreditch",
+    "kycSubmitted": true,
+    "taxResidence": "United Kingdom",
+    "notifications": {
+      "marketing": false,
+      "messaging": true,
+      "onboarding": true,
+      "documentUpdates": true
+    },
+    "lastKycSubmittedAt": "2026-02-23T12:31:08.746Z",
+    "paymentNotification": {
+      "note": "I've done it",
+      "message": "I've done it",
+      "lastNotifiedAt": "2026-02-23T12:30:14.138Z"
+    },
+    "subscriptionRejectedAt": "2026-02-23T12:35:23.047Z",
+    "subscriptionRejectedBy": "4186e6f0-b1d1-45ec-9ffb-f6cee3e72101",
+    "subscriptionRejectRemarks": "All Pages must be Signed"
+  },
+  "assignedSolicitorId": "618bc2fd-cb08-4e7d-acdf-0cb04b1d2e7c",
+  "invitedByUserId": null,
+  "status": "KYC_APPROVED",
+  "statusUpdatedAt": "2026-02-23T12:34:54.696Z",
+  "kycProvider": "LEGL",
+  "leglCaseId": null,
+  "leglReference": null,
+  "kycRequestedAt": null,
+  "kycCompletedAt": null,
+  "adminFundsConfirmedAt": null,
+  "adminFundsConfirmedByUserId": null
+}
+
+DOCUMENTS:
+[
+  {
+    "id": "e74754b6-244b-4038-b310-a686db55d230",
+    "investorId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "folderKey": "SUBSCRIPTION_DOCUMENTS",
+    "uploadedByUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "fileName": "Subscription_Documents_Signed.pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": "127384",
+    "storageProvider": "S3",
+    "storageKey": "investors/9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f/03_Subscription_Documents/2026/02/e74754b6-244b-4038-b310-a686db55d230-Subscription_Documents_Signed.pdf",
+    "checksumSha256": "placeholder",
+    "docType": "SUBSCRIPTION",
+    "accessLevel": "INVESTOR_VISIBLE",
+    "createdAt": "2026-02-23T12:34:54.690Z"
+  },
+  {
+    "id": "9fc0e411-dcad-48e6-99a5-5c3cf156852f",
+    "investorId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "folderKey": "SUBSCRIPTION_DOCUMENTS",
+    "uploadedByUserId": "4186e6f0-b1d1-45ec-9ffb-f6cee3e72101",
+    "fileName": "StadonClick_Development_Document.pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": "9264",
+    "storageProvider": "S3",
+    "storageKey": "investors/9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f/03_Subscription_Documents/2026/02/9fc0e411-dcad-48e6-99a5-5c3cf156852f-StadonClick_Development_Document.pdf",
+    "checksumSha256": "placeholder",
+    "docType": "SUBSCRIPTION",
+    "accessLevel": "INVESTOR_VISIBLE",
+    "createdAt": "2026-02-23T12:31:31.088Z"
+  },
+  {
+    "id": "5131e198-eec3-4996-932e-3dc05d818d52",
+    "investorId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "folderKey": "KYC_DOCUMENTS",
+    "uploadedByUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "fileName": "aurus_investor_portal_diagram_upscaled (1).pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": "3847096",
+    "storageProvider": "S3",
+    "storageKey": "investors/9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f/02_KYC_Documents/2026/02/5131e198-eec3-4996-932e-3dc05d818d52-aurus_investor_portal_diagram_upscaled_(1).pdf",
+    "checksumSha256": "placeholder",
+    "docType": "GENERIC",
+    "accessLevel": "INVESTOR_VISIBLE",
+    "createdAt": "2026-02-23T12:31:02.503Z"
+  },
+  {
+    "id": "d377b7a6-c49e-4487-b766-dcbb2fd60a9e",
+    "investorId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "folderKey": "KYC_DOCUMENTS",
+    "uploadedByUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "fileName": "Aurus Investor Portal Diagram Updated One.pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": "73366",
+    "storageProvider": "S3",
+    "storageKey": "investors/9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f/02_KYC_Documents/2026/02/d377b7a6-c49e-4487-b766-dcbb2fd60a9e-Aurus_Investor_Portal_Diagram_Updated_One.pdf",
+    "checksumSha256": "placeholder",
+    "docType": "GENERIC",
+    "accessLevel": "INVESTOR_VISIBLE",
+    "createdAt": "2026-02-23T12:30:53.892Z"
+  },
+  {
+    "id": "c204ca20-7492-43d7-9ca5-6609fe550f91",
+    "investorId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "folderKey": "ENGAGEMENT_LETTER",
+    "uploadedByUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "fileName": "Engagement_Letter_Signed.pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": "126286",
+    "storageProvider": "S3",
+    "storageKey": "investors/9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f/01_Engagement_Letter/2026/02/c204ca20-7492-43d7-9ca5-6609fe550f91-Engagement_Letter_Signed.pdf",
+    "checksumSha256": "placeholder",
+    "docType": "ENGAGEMENT",
+    "accessLevel": "INVESTOR_VISIBLE",
+    "createdAt": "2026-02-23T12:30:05.811Z"
+  }
+]
+
+AUDIT LOGS:
+[
+  {
+    "id": "fba5b6d8-27ee-4a37-a9da-19eb2a7a1b7f",
+    "actorUserId": "4186e6f0-b1d1-45ec-9ffb-f6cee3e72101",
+    "action": "SUBSCRIPTION_REJECTED",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "role": "ADMIN",
+      "remarks": "All Pages must be Signed"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:35:23.053Z"
+  },
+  {
+    "id": "29d595e3-0701-4c60-968d-d28d37122b63",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "DOCUSIGN_SUBSCRIPTION_COMPLETED",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "docType": "SUBSCRIPTION",
+      "envelopeId": "587824ea-d696-84e3-8025-57cdce2c1780"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:34:54.728Z"
+  },
+  {
+    "id": "195ab658-9d51-430c-a179-e99d5d0d0f62",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "STATUS_CHANGE",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "toStatus": "SUBSCRIPTION_COMPLETED_AWAITING_CONFIRMATION",
+      "fromStatus": "KYC_APPROVED"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:34:54.705Z"
+  },
+  {
+    "id": "8dc0f295-d311-4b41-a432-cfbd1d1ae0de",
+    "actorUserId": "4186e6f0-b1d1-45ec-9ffb-f6cee3e72101",
+    "action": "DOCUSIGN_ENVELOPE_SENT",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "docType": "SUBSCRIPTION",
+      "envelopeId": "587824ea-d696-84e3-8025-57cdce2c1780",
+      "sourceDocumentIds": [
+        "9fc0e411-dcad-48e6-99a5-5c3cf156852f"
+      ]
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:31:33.396Z"
+  },
+  {
+    "id": "e2037968-4694-4d3b-91ae-e9ece43b2bf4",
+    "actorUserId": "4186e6f0-b1d1-45ec-9ffb-f6cee3e72101",
+    "action": "KYC_APPROVED_MANUAL",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "approvedBy": "ADMIN"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:31:21.754Z"
+  },
+  {
+    "id": "b1b33e61-46fc-4ab6-970d-b9bba5ddd457",
+    "actorUserId": "4186e6f0-b1d1-45ec-9ffb-f6cee3e72101",
+    "action": "STATUS_CHANGE",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "toStatus": "KYC_APPROVED",
+      "fromStatus": "KYC_PENDING"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:31:21.741Z"
+  },
+  {
+    "id": "a5a286b0-c6d3-4335-9f9b-dc1958a42517",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "KYC_SUBMITTED",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "docCount": 2
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:31:08.790Z"
+  },
+  {
+    "id": "203e5372-6771-4f26-aee3-cf696ea667c9",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "STATUS_CHANGE",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "toStatus": "KYC_PENDING",
+      "fromStatus": "KYC_PENDING"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:31:08.771Z"
+  },
+  {
+    "id": "4f64ef5d-18b3-44dc-8890-20d6565b4361",
+    "actorUserId": "4186e6f0-b1d1-45ec-9ffb-f6cee3e72101",
+    "action": "STATUS_CHANGE",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "toStatus": "KYC_PENDING",
+      "fromStatus": "AWAITING_PAYMENT_CONFIRMATION"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:30:34.150Z"
+  },
+  {
+    "id": "78d5a501-35a4-4df8-a364-93eb6a3a4aa3",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "PAYMENT_NOTIFICATION_SENT",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "note": "I've done it",
+      "message": "I've done it",
+      "adminNotifiedCount": 0,
+      "assignedSolicitorId": "618bc2fd-cb08-4e7d-acdf-0cb04b1d2e7c"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:30:14.169Z"
+  },
+  {
+    "id": "cc9b854d-7fc7-4831-aae2-0594363aa55d",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "STATUS_CHANGE",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "toStatus": "AWAITING_PAYMENT_CONFIRMATION",
+      "fromStatus": "ENGAGEMENT_SIGNED"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:30:14.145Z"
+  },
+  {
+    "id": "5b3078aa-80c8-4d8a-b39e-8e22b8c68be4",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "DOCUSIGN_ENGAGEMENT_COMPLETED",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "docType": "ENGAGEMENT",
+      "envelopeId": "04af293e-e23b-89f2-81b6-ee6f6e2217eb"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:30:05.853Z"
+  },
+  {
+    "id": "77992644-3c93-4bfc-9bc9-f83e9ec2fdf9",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "STATUS_CHANGE",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "toStatus": "ENGAGEMENT_SIGNED",
+      "fromStatus": "ONBOARDING_INITIATED"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:30:05.838Z"
+  },
+  {
+    "id": "de062e0b-95ce-4b59-abe2-388da254ad5a",
+    "actorUserId": "507d4f38-4562-43bb-8d00-c41d2c6963be",
+    "action": "DOCUSIGN_ENVELOPE_SENT",
+    "entityType": "INVESTOR",
+    "entityId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "metadata": {
+      "docType": "ENGAGEMENT",
+      "envelopeId": "04af293e-e23b-89f2-81b6-ee6f6e2217eb"
+    },
+    "ip": null,
+    "userAgent": null,
+    "createdAt": "2026-02-23T12:29:10.153Z"
+  }
+]
+
+ENVELOPES:
+[
+  {
+    "id": "812089a9-e684-48ef-a4bf-609a524bc4c5",
+    "investorId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "envelopeId": "587824ea-d696-84e3-8025-57cdce2c1780",
+    "docType": "SUBSCRIPTION",
+    "status": "COMPLETED",
+    "createdAt": "2026-02-23T12:31:33.394Z",
+    "completedAt": "2026-02-23T12:34:52.510Z",
+    "rawEvents": {
+      "source": "manual_sync",
+      "envelopeSummary": {
+        "sender": {
+          "email": "team@aimbeat.com",
+          "userId": "71f696f1-4b38-4f27-bd01-22578d2778b2",
+          "userName": "Sahibjit  Singh",
+          "accountId": "7d77e7e6-911f-461d-b22d-d64919cfb8a0",
+          "ipAddress": "14.96.84.110"
+        },
+        "status": "completed",
+        "anySigner": null,
+        "uSigState": "esign",
+        "envelopeId": "587824ea-d696-84e3-8025-57cdce2c1780",
+        "purgeState": "unpurged",
+        "allowMarkup": "false",
+        "envelopeUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780",
+        "expireAfter": "120",
+        "hasComments": "false",
+        "documentsUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/documents",
+        "emailSubject": "Subscription documents are ready for your signature",
+        "sentDateTime": "2026-02-23T12:31:47.9270000Z",
+        "templatesUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/templates",
+        "allowComments": "true",
+        "allowReassign": "true",
+        "enableWetSign": "true",
+        "expireEnabled": "true",
+        "is21CFRPart11": "false",
+        "recipientsUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/recipients",
+        "attachmentsUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/attachments",
+        "autoNavigation": "true",
+        "certificateUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/documents/certificate",
+        "expireDateTime": "2026-06-23T12:31:47.9270000Z",
+        "createdDateTime": "2026-02-23T12:31:47.1600000Z",
+        "customFieldsUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/custom_fields",
+        "notificationUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/notification",
+        "signingLocation": "online",
+        "allowViewHistory": "true",
+        "envelopeLocation": "current_site",
+        "envelopeMetadata": {
+          "allowCorrect": "true",
+          "allowAdvancedCorrect": "true",
+          "enableSignWithNotary": "true"
+        },
+        "completedDateTime": "2026-02-23T12:35:03.6770000Z",
+        "deliveredDateTime": "2026-02-23T12:34:56.6130000Z",
+        "isDynamicEnvelope": "false",
+        "burnDefaultTabData": "false",
+        "envelopeIdStamping": "true",
+        "hasFormDataChanged": "false",
+        "initialSentDateTime": "2026-02-23T12:31:47.9270000Z",
+        "documentsCombinedUri": "/envelopes/587824ea-d696-84e3-8025-57cdce2c1780/documents/combined",
+        "lastModifiedDateTime": "2026-02-23T12:31:47.1770000Z",
+        "signerCanSignOnMobile": "true",
+        "statusChangedDateTime": "2026-02-23T12:35:03.6770000Z",
+        "isTicketRelatedEnvelope": "false",
+        "isSignatureProviderEnvelope": "false"
+      }
+    }
+  },
+  {
+    "id": "965648e8-edfe-45a6-a512-d10a55a024a0",
+    "investorId": "9d41ab15-3cd5-40b9-9e09-a2bbd9acb19f",
+    "envelopeId": "04af293e-e23b-89f2-81b6-ee6f6e2217eb",
+    "docType": "ENGAGEMENT",
+    "status": "COMPLETED",
+    "createdAt": "2026-02-23T12:29:10.147Z",
+    "completedAt": "2026-02-23T12:30:04.101Z",
+    "rawEvents": {
+      "source": "manual_sync",
+      "envelopeSummary": {
+        "sender": {
+          "email": "team@aimbeat.com",
+          "userId": "71f696f1-4b38-4f27-bd01-22578d2778b2",
+          "userName": "Sahibjit  Singh",
+          "accountId": "7d77e7e6-911f-461d-b22d-d64919cfb8a0",
+          "ipAddress": "14.96.84.110"
+        },
+        "status": "completed",
+        "anySigner": null,
+        "uSigState": "esign",
+        "emailBlurb": "Testing - 123",
+        "envelopeId": "04af293e-e23b-89f2-81b6-ee6f6e2217eb",
+        "purgeState": "unpurged",
+        "allowMarkup": "false",
+        "envelopeUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb",
+        "expireAfter": "120",
+        "hasComments": "false",
+        "documentsUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/documents",
+        "emailSubject": "Complete with Docusign: Fake_Engagement_Letter_Investor_Portal.pdf",
+        "sentDateTime": "2026-02-23T12:29:23.4200000Z",
+        "templatesUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/templates",
+        "allowComments": "true",
+        "allowReassign": "true",
+        "enableWetSign": "true",
+        "expireEnabled": "true",
+        "is21CFRPart11": "false",
+        "recipientsUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/recipients",
+        "attachmentsUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/attachments",
+        "autoNavigation": "true",
+        "certificateUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/documents/certificate",
+        "expireDateTime": "2026-06-23T12:29:23.4200000Z",
+        "createdDateTime": "2026-02-23T12:29:21.5570000Z",
+        "customFieldsUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/custom_fields",
+        "notificationUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/notification",
+        "signingLocation": "online",
+        "allowViewHistory": "true",
+        "envelopeLocation": "current_site",
+        "envelopeMetadata": {
+          "allowCorrect": "true",
+          "allowAdvancedCorrect": "true",
+          "enableSignWithNotary": "true"
+        },
+        "completedDateTime": "2026-02-23T12:30:08.6770000Z",
+        "deliveredDateTime": "2026-02-23T12:30:05.3730000Z",
+        "isDynamicEnvelope": "false",
+        "burnDefaultTabData": "false",
+        "envelopeIdStamping": "true",
+        "hasFormDataChanged": "false",
+        "initialSentDateTime": "2026-02-23T12:29:23.4200000Z",
+        "documentsCombinedUri": "/envelopes/04af293e-e23b-89f2-81b6-ee6f6e2217eb/documents/combined",
+        "lastModifiedDateTime": "2026-02-23T12:29:21.5570000Z",
+        "signerCanSignOnMobile": "true",
+        "statusChangedDateTime": "2026-02-23T12:30:08.6770000Z",
+        "isTicketRelatedEnvelope": "false",
+        "isSignatureProviderEnvelope": "false"
+      }
+    }
+  }
+]

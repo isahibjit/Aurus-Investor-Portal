@@ -1,0 +1,426 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  INVESTOR
+  SOLICITOR
+  ADMIN
+  SUPER_ADMIN
+  FUND_MANAGER
+  MARKETING
+  BROKER
+}
+
+enum KycProvider {
+  LEGL
+  MANUAL
+}
+
+enum CaseStatus {
+  ONBOARDING_INITIATED
+  ENGAGEMENT_SIGNED
+  AWAITING_PAYMENT_CONFIRMATION
+  KYC_PENDING
+  KYC_APPROVED
+  SUBSCRIPTION_COMPLETED_AWAITING_CONFIRMATION
+  SUBSCRIPTION_CONFIRMED_BY_SOLICITOR
+  SOLICITOR_FUNDS_RECEIVED
+  SOLICITOR_FUNDS_TRANSFERRED
+  ADMIN_FUNDS_CONFIRMED
+  COMPLETED
+}
+
+enum MfaMethod {
+  EMAIL_OTP
+  TOTP
+}
+
+enum StepState {
+  PENDING
+  IN_PROGRESS
+  DONE
+  BLOCKED
+}
+
+enum DocumentFolderKey {
+  ENGAGEMENT_LETTER
+  KYC_DOCUMENTS
+  SUBSCRIPTION_DOCUMENTS
+  SHARE_CERTIFICATE
+  REPORTS
+  BROKER_GLOBAL_DOCS
+}
+
+enum DocType {
+  GENERIC
+  KYC_ID
+  KYC_ADDRESS
+  ENGAGEMENT
+  SUBSCRIPTION
+  SHARE_CERT
+  REPORT
+  MONTHLY
+  QUARTERLY
+  ANNUAL
+  PAYMENT_PROOF
+  BROKER_FINANCIALS
+  BROKER_FORECAST
+  BROKER_INSURER_LETTER
+  BROKER_VALUER_LETTER
+  BROKER_PORTFOLIO_DETAILS
+  BROKER_ADDITIONAL
+}
+
+enum DocumentAccessAction {
+  UPLOAD
+  DOWNLOAD
+  VIEW
+  DELETE
+}
+
+enum ThreadStatus {
+  OPEN
+  CLOSED
+}
+
+enum NotificationType {
+  ACCOUNT_INVITE
+  OTP
+  KYC_REQUESTED
+  DOC_UPLOADED
+  STATUS_CHANGED
+  SIGNATURE_READY
+  NEW_REPORT
+  MESSAGE_REPLY
+  FUNDS_TRANSFER_ACTION_REQUIRED
+}
+
+enum NotificationChannel {
+  EMAIL
+  IN_APP
+}
+
+enum MessageContentKind {
+  TEXT
+  ATTACHMENT
+}
+
+enum PaymentType {
+  SOLICITOR_FEE
+}
+
+enum PaymentProvider {
+  STRIPE
+  MANUAL
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+  CANCELED
+}
+
+model User {
+  id                   String     @id @default(uuid())
+  email                String
+  passwordHash         String
+  fullName             String?
+  role                 Role
+  isActive             Boolean    @default(true)
+  mfaEnabled          Boolean    @default(false)
+  mfaMethod           MfaMethod?
+  totpSecretEncrypted  String?
+  otpCode              String?
+  otpExpiresAt        DateTime?
+  lastLoginAt          DateTime?
+  avatarStorageKey     String?
+  avatarMimeType       String?
+  avatarUpdatedAt      DateTime?
+  bankDetails          Json?
+  metadata             Json?
+  lastPasswordChange   DateTime?
+  passwordResetTokenHash String?
+  passwordResetExpiresAt DateTime?
+  hasSeenWelcomeKit    Boolean    @default(false)
+  brokerNdaSigned       Boolean    @default(false)
+  brokerNdaSignedAt     DateTime?
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+
+  investorProfile      InvestorProfile?
+  assignedInvestors    InvestorProfile[] @relation("SolicitorInvestors")
+  invitedInvestors     InvestorProfile[] @relation("InvitedBy")
+  
+  uploadedDocuments    Document[]
+  accessLogs           DocumentAccessLog[]
+  messages             Message[]
+  encryptionKey        UserEncryptionKey?
+  receivedEnvelopes    MessageRecipientEnvelope[]
+  threadCreated       MessageThread[]
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+  signatureEnvelopes  SignatureEnvelope[]
+
+  @@unique([email, role])
+}
+
+model InvestorProfile {
+  id                  String   @id @default(uuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id])
+  
+  fullName            String
+  phone               String?
+  address             String?
+  metadata            Json?
+  solicitorFeeAmountPence Int    @default(60000)
+  solicitorFeeCurrency    String @default("gbp")
+
+  assignedSolicitorId String?
+  assignedSolicitor   User?    @relation("SolicitorInvestors", fields: [assignedSolicitorId], references: [id])
+  
+  invitedByUserId     String?
+  invitedByUser       User?      @relation("InvitedBy", fields: [invitedByUserId], references: [id])
+
+  status              String   @default("ONBOARDING_INITIATED") // Use the Status Enum as string for flexibility but validated by onboarding engine
+  statusUpdatedAt     DateTime @default(now())
+
+  kycProvider         KycProvider?   @default(LEGL)
+  leglCaseId          String?
+  leglReference       String?
+  kycRequestedAt      DateTime?
+  kycCompletedAt      DateTime?
+  
+  adminFundsConfirmedAt DateTime?
+  adminFundsConfirmedByUserId String?
+
+  onboardingSteps     OnboardingStep[]
+  statusHistory       StatusHistory[]
+  documents           Document[]
+  threads             MessageThread[]
+  signatureEnvelopes  SignatureEnvelope[]
+  payments            Payment[]
+}
+
+model Payment {
+  id                      String          @id @default(uuid())
+  investorId              String
+  investor                InvestorProfile @relation(fields: [investorId], references: [id])
+  type                    PaymentType
+  amountPence             Int
+  currency                String
+  provider                PaymentProvider
+  status                  PaymentStatus   @default(PENDING)
+  stripeCheckoutSessionId String?         @unique
+  stripePaymentIntentId   String?
+  paidAt                  DateTime?
+  rawProviderMetadata     Json?
+  createdAt               DateTime        @default(now())
+  updatedAt               DateTime        @updatedAt
+
+  @@index([investorId, type, status])
+}
+
+model PlatformSetting {
+  id              String   @id @default(uuid())
+  key             String   @unique
+  value           Json
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model OnboardingStep {
+  id          String    @id @default(uuid())
+  investorId  String
+  investor    InvestorProfile @relation(fields: [investorId], references: [id])
+  
+  stepKey     String    // e.g., ACCOUNT_CREATED, ENGAGEMENT_SIGNED
+  state       StepState @default(PENDING)
+  completedAt DateTime?
+  metadata    Json?
+
+  @@unique([investorId, stepKey])
+}
+
+model StatusHistory {
+  id              String   @id @default(uuid())
+  investorId      String
+  investor        InvestorProfile @relation(fields: [investorId], references: [id])
+  
+  fromStatus       String
+  toStatus         String
+  changedByUserId  String
+  note             String?
+  createdAt        DateTime @default(now())
+}
+
+model Document {
+  id              String      @id @default(uuid())
+  investorId      String?
+  investor        InvestorProfile? @relation(fields: [investorId], references: [id])
+  
+  folderKey       DocumentFolderKey
+  uploadedByUserId String
+  uploadedByUser   User       @relation(fields: [uploadedByUserId], references: [id])
+  
+  fileName        String
+  mimeType        String
+  sizeBytes       BigInt
+  storageProvider String      @default("S3")
+  storageKey      String
+  checksumSha256  String
+  docType         DocType     @default(GENERIC)
+  accessLevel     String      @default("INVESTOR_VISIBLE")
+  displayOrder    Int         @default(0)
+  metadata        Json?
+  
+  createdAt       DateTime    @default(now())
+  accessLogs      DocumentAccessLog[]
+}
+
+model DocumentAccessLog {
+  id          String               @id @default(uuid())
+  documentId  String
+  document    Document             @relation(fields: [documentId], references: [id])
+  userId      String
+  user        User                 @relation(fields: [userId], references: [id])
+  action      DocumentAccessAction
+  ip          String?
+  userAgent   String?
+  createdAt   DateTime             @default(now())
+}
+
+model MessageThread {
+  id              String        @id @default(uuid())
+  investorId      String
+  investor        InvestorProfile @relation(fields: [investorId], references: [id])
+  createdByUserId String
+  createdByUser   User          @relation(fields: [createdByUserId], references: [id])
+  
+  subject         String
+  status          ThreadStatus  @default(OPEN)
+  createdAt       DateTime      @default(now())
+  messages        Message[]
+}
+
+model Message {
+  id            String        @id @default(uuid())
+  threadId      String
+  thread        MessageThread @relation(fields: [threadId], references: [id])
+  senderUserId  String
+  senderUser    User          @relation(fields: [senderUserId], references: [id])
+  
+  body          String
+  encryptionVersion Int       @default(0)
+  contentKind   MessageContentKind @default(TEXT)
+  ciphertext    String?
+  nonce         String?
+  cipherAlgorithm String?
+  createdAt     DateTime      @default(now())
+  sentAt        DateTime      @default(now())
+  notifiedAt    DateTime?
+  seenAt        DateTime?
+  recipientEnvelopes MessageRecipientEnvelope[]
+}
+
+model MessageRecipientEnvelope {
+  id              String   @id @default(uuid())
+  messageId       String
+  message         Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  recipientUserId String
+  recipientUser   User     @relation(fields: [recipientUserId], references: [id])
+  keyAlgorithm    String
+  encryptedKey    String
+  createdAt       DateTime @default(now())
+
+  @@unique([messageId, recipientUserId])
+  @@index([recipientUserId, createdAt])
+}
+
+model UserEncryptionKey {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  algorithm   String
+  publicKey   String
+  privateKeyWrapped String?
+  keySource   String   @default("CLIENT")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SignatureEnvelope {
+  id            String   @id @default(uuid())
+  investorId    String?
+  investor      InvestorProfile? @relation(fields: [investorId], references: [id])
+  userId        String?
+  user          User?           @relation(fields: [userId], references: [id])
+  
+  provider      String   @default("ZOHO_SIGN")
+  providerRequestId String @unique
+  docType       String   // e.g., ENGAGEMENT, SUBSCRIPTION, BROKER_NDA
+  status        String
+  createdAt     DateTime @default(now())
+  completedAt   DateTime?
+  recipientActions Json?
+  rawEvents     Json?
+}
+
+model Notification {
+  id          String              @id @default(uuid())
+  userId      String
+  user        User                @relation(fields: [userId], references: [id])
+  type        NotificationType
+  channel     NotificationChannel @default(EMAIL)
+  payload     Json?
+  sentAt      DateTime?
+  readAt      DateTime?
+  createdAt   DateTime            @default(now())
+}
+
+model AuditLog {
+  id            String   @id @default(uuid())
+  actorUserId   String?
+  actorUser     User?    @relation(fields: [actorUserId], references: [id])
+  
+  action        String   // LOGIN_SUCCESS, DOC_UPLOAD, etc.
+  entityType    String?
+  entityId      String?
+  metadata      Json?
+  ip            String?
+  userAgent     String?
+  createdAt     DateTime @default(now())
+}
+
+model MailTemplateConfig {
+  id              String   @id @default(uuid())
+  key             String   @unique
+  subject         String
+  htmlBody        String
+  fromName        String?
+  isEnabled       Boolean  @default(true)
+  attachments     Json?
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model WelcomeKitTemplate {
+  id        String   @id @default(uuid())
+  role      Role     @unique
+  title     String
+  focus     String
+  iconName  String   @default("Briefcase")
+  tasks     Json     // Array of strings
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

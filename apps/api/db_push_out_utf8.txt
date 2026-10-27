@@ -1,0 +1,25 @@
+﻿npx : Environment 
+variables loaded from 
+.env
+At line:1 char:1
++ npx prisma db push 
+--skip-generate > 
+db_push_out.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Environment v   
+ ariables loaded fr    
+om .env:String) []    
+, RemoteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "aurus", schema "public" at "127.0.0.1:5432"
+
+The database is already in sync with the Prisma schema.
+

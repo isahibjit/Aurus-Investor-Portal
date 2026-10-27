@@ -1,0 +1,14 @@
+--- STARTING VERIFICATION ---
+1. Admin Login...
+   MFA Required for Admin. Fetching OTP...
+   Admin Token obtained.
+2. Creating Staff: staff-4a62bff7@aurus.com
+   Temp Password: f038233a2eb1b64c1b7421b0020a39e6
+3. Staff First Login...
+   Correctly redirected to Password Setup.
+4. Completing Onboarding...
+--- VERIFICATION FAILED ---
+Message: form_data_1.default is not a constructor
+Stack: TypeError: form_data_1.default is not a constructor
+    at verifyStaffOnboarding (C:\Users\MY PC\OneDrive\Desktop\Test Software\apps\api\scripts\verify-staff-onboarding.ts:65:22)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)

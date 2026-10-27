@@ -1,0 +1,85 @@
+name: Build, test and deploy
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aurus-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://aurus:ci-only-password@127.0.0.1:5432/aurus
+      VITE_API_URL: /api/v1
+      VITE_ENABLE_MOCKS: 'false'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --include=optional
+      - name: Generate Prisma client
+        run: npx --no-install prisma generate --schema=apps/api/prisma/schema.prisma
+      - name: Build application
+        run: npm run build
+      - name: Run API tests
+        run: npm test --workspace api -- --runInBand
+      - name: Package verified release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p "$RUNNER_TEMP/aurus-release"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/aurus-release"
+          cp -a apps/api/dist "$RUNNER_TEMP/aurus-release/apps/api/"
+          cp -a apps/web/dist "$RUNNER_TEMP/aurus-release/apps/web/"
+          cp -a packages/shared/dist "$RUNNER_TEMP/aurus-release/packages/shared/"
+          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/aurus-release/apps/web/dist/release.json"
+          tar -czf "$RUNNER_TEMP/aurus-release.tar.gz" -C "$RUNNER_TEMP/aurus-release" .
+      - name: Retain deployment package
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-release
+          path: ${{ runner.temp }}/aurus-release.tar.gz
+          retention-days: 3
+
+  deploy:
+    needs: ci
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout deployment client
+        uses: actions/checkout@v4
+      - name: Download verified release
+        uses: actions/download-artifact@v4
+        with:
+          name: production-release
+          path: ${{ runner.temp }}
+      - name: Obtain repository-scoped temporary AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::695019458790:role/AurusPortalGitHubDeploy
+          aws-region: eu-west-2
+          role-session-name: aurus-${{ github.run_id }}
+          allowed-account-ids: '695019458790'
+      - name: Install deployment client dependencies
+        run: python -m pip install 'boto3==1.43.118'
+      - name: Deploy and verify EC2 release
+        run: python deploy/run_deployment.py "$RUNNER_TEMP/aurus-release.tar.gz" "$GITHUB_SHA" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
