@@ -128,14 +128,15 @@ def deploy(args):
             raise RuntimeError('Existing production environment is unavailable.')
         (release / 'apps/api/.env').symlink_to(environment)
         ubuntu(['npm', 'ci', '--include=optional', '--no-audit', '--no-fund'], cwd=release)
-        ubuntu(['npx', '--no-install', 'prisma', 'generate', '--schema=apps/api/prisma/schema.prisma'], cwd=release)
+        ubuntu(['npx', '--no-install', 'prisma', 'generate', '--schema=prisma/schema.prisma'],
+               cwd=release / 'apps/api')
         backups = STATE / 'database-backups'
         backups.mkdir(mode=0o700, exist_ok=True)
         with (backups / (args.commit + '.dump')).open('wb') as backup:
             os.chmod(backup.name, 0o600)
             run(['docker', 'exec', 'aurus-postgres', 'pg_dump', '-U', 'aurus', '-d', 'aurus', '-Fc'], output=backup)
         ubuntu(['npx', '--no-install', 'prisma', 'migrate', 'deploy',
-                '--schema=apps/api/prisma/schema.prisma'], cwd=release)
+                '--schema=prisma/schema.prisma'], cwd=release / 'apps/api')
         WEB_RELEASES.mkdir(mode=0o755, exist_ok=True)
         frontend = WEB_RELEASES / args.commit
         shutil.copytree(release / 'apps/web/dist', frontend)
