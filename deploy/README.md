@@ -4,7 +4,7 @@ Private repository: https://github.com/isahibjit/Aurus-Investor-Portal
 
 Push to `main` to build, run all API tests, package the release and deploy to EC2 `i-064c5f1398e6894a1` in `eu-west-2`, account `695019458790`. Pull requests and `develop` run build/tests without production access. The workflow can also be run manually on `main`.
 
-The deploy job uses GitHub OIDC and short-lived credentials for `AurusPortalGitHubDeploy`. Trust is restricted to this exact repository's `main` branch. It can upload only deployment packages and invoke the fixed `Aurus-DeployPortal` Systems Manager document on this EC2 instance. No personal PEM file or permanent AWS access key is stored in GitHub. Existing SSH access remains available at `ubuntu@3.11.227.225`.
+The deploy job uses GitHub OIDC and short-lived credentials for `AurusPortalGitHubDeploy`. Trust is restricted to this exact repository's `main` branch, including GitHub's immutable owner/repository IDs (`164708368` / `1435479799`). It can upload only deployment packages and invoke the fixed `Aurus-DeployPortal` Systems Manager document on this EC2 instance. No personal PEM file or permanent AWS access key is stored in GitHub. Existing SSH access remains available at `ubuntu@3.11.227.225`.
 
 `provision_github_deploy.py` creates the private encrypted artifact bucket, IAM roles/profile, OIDC provider and SSM document using the locally configured destination AWS profile. It refuses a different account and does not replace an unrelated instance profile. The EC2 agent and the root-owned deployment program must be installed separately before the first workflow run.
 

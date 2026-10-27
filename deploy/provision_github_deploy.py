@@ -10,6 +10,8 @@ ACCOUNT = '695019458790'
 REGION = 'eu-west-2'
 INSTANCE = 'i-064c5f1398e6894a1'
 REPOSITORY = 'isahibjit/Aurus-Investor-Portal'
+# Read from GitHub's OIDC customization endpoint for this newly created repository.
+OIDC_SUBJECT = 'repo:isahibjit@164708368/Aurus-Investor-Portal@1435479799:ref:refs/heads/main'
 BUCKET = 'aurus-portal-deploy-695019458790-eu-west-2'
 DOCUMENT = 'Aurus-DeployPortal'
 
@@ -45,7 +47,7 @@ def main():
     trust = {'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow',
         'Principal': {'Federated': provider}, 'Action': 'sts:AssumeRoleWithWebIdentity',
         'Condition': {'StringEquals': {'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-            'token.actions.githubusercontent.com:sub': f'repo:{REPOSITORY}:ref:refs/heads/main'}}}]}
+            'token.actions.githubusercontent.com:sub': OIDC_SUBJECT}}}]}
     role_name = 'AurusPortalGitHubDeploy'
     try:
         iam.create_role(RoleName=role_name, AssumeRolePolicyDocument=json.dumps(trust),
