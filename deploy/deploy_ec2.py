@@ -22,6 +22,7 @@ ROOT = Path('/home/ubuntu/aurus-releases')
 STATE = Path('/var/lib/aurus-deploy')
 REPOSITORY = Path('/home/ubuntu/projects/Aurus-Investor-Portal')
 WEB = Path('/var/www/aurus')
+WEB_RELEASES = Path('/var/www/aurus-releases')
 BUCKET = 'aurus-portal-deploy-695019458790-eu-west-2'
 
 
@@ -135,6 +136,13 @@ def deploy(args):
             run(['docker', 'exec', 'aurus-postgres', 'pg_dump', '-U', 'aurus', '-d', 'aurus', '-Fc'], output=backup)
         ubuntu(['npx', '--no-install', 'prisma', 'migrate', 'deploy',
                 '--schema=apps/api/prisma/schema.prisma'], cwd=release)
+        WEB_RELEASES.mkdir(mode=0o755, exist_ok=True)
+        frontend = WEB_RELEASES / args.commit
+        shutil.copytree(release / 'apps/web/dist', frontend)
+        for directory, folders, files in os.walk(frontend):
+            os.chmod(directory, 0o755)
+            for name in files:
+                os.chmod(Path(directory) / name, 0o644)
         processes = json.loads(ubuntu(['pm2', 'jlist'], capture=True))
         process = next(item for item in processes if item['name'] == 'aurus-api')['pm2_env']
         previous_config = {'apps': [{'name': 'aurus-api',
@@ -159,7 +167,7 @@ def deploy(args):
             activated = True
             ubuntu(['pm2', 'start', str(configuration)])
             wait_api()
-            switch_web(release / 'apps/web/dist')
+            switch_web(frontend)
             for host in ('portal.aurusic.com', 'www.portal.aurusic.com'):
                 status, body = request('https://' + host + '/release.json')
                 if status != 200 or json.loads(body)['commit'] != args.commit:
@@ -182,6 +190,10 @@ def deploy(args):
         keep = {release.resolve(), Path(process['pm_cwd']).resolve().parent.parent}
         for old in ROOT.iterdir():
             if re.fullmatch('[a-f0-9]{40}', old.name) and old.is_dir() and not old.is_symlink() and old.resolve() not in keep:
+                shutil.rmtree(old)
+        for old in WEB_RELEASES.iterdir():
+            if (re.fullmatch('[a-f0-9]{40}', old.name) and old.is_dir() and not old.is_symlink()
+                    and old.resolve() not in {frontend.resolve(), previous_web.resolve()}):
                 shutil.rmtree(old)
         for old in sorted(backups.glob('*.dump'), key=lambda path: path.stat().st_mtime, reverse=True)[3:]:
             old.unlink()
