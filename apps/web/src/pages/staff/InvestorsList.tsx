@@ -168,7 +168,7 @@ const LIFECYCLE_META: Record<LifecycleKey, { label: string; icon: any; className
   NEEDS_REVIEW: {
     label: 'Needs Review',
     icon: ShieldAlert,
-    className: 'bg-accent/10 text-slate-700 dark:text-accent-light border-accent/25 dark:bg-accent/15 dark:border-accent/30',
+    className: 'bg-accent/10 text-slate-700 dark:text-accent border-accent/25 dark:bg-accent/15 dark:border-accent/30',
   },
   BLOCKED: {
     label: 'Blocked / Failed',
